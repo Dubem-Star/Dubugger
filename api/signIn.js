@@ -26,20 +26,22 @@ const signIn = async (req, res) => {
 
     console.log(userData);
 
-    const isMatch = user
-      ? await bcrypt.compare(userData.password, user.password)
-      : false;
+    if (mode === "Log in") {
+      const isMatch = user
+        ? await bcrypt.compare(userData.password, user.password)
+        : false;
 
-    if (!isMatch && mode === "Log in") {
-      return res
-        .status(400)
-        .json({ status: false, message: "Invalid email or password" });
-    } else {
-      return res.status(200).json({
-        status: true,
-        message: "User logged in successfully",
-        user: user,
-      });
+      if (!isMatch) {
+        return res
+          .status(400)
+          .json({ status: false, message: "Invalid email or password" });
+      } else {
+        return res.status(200).json({
+          status: true,
+          message: "User logged in successfully",
+          user: user,
+        });
+      }
     }
 
     // IF USER IS SIGNING UP     // IF USER IS SIGNING UP     // IF USER IS SIGNING UP
