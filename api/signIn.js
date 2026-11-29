@@ -26,7 +26,10 @@ const signIn = async (req, res) => {
 
     console.log(userData);
 
-    const isMatch = await bcrypt.compare(userData.password, user.password);
+    const isMatch = user
+      ? await bcrypt.compare(userData.password, user.password)
+      : false;
+
     if (!isMatch && mode === "Log in") {
       return res
         .status(400)
