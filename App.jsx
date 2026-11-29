@@ -17,7 +17,10 @@ function App() {
   );
   const [abortController, setAbortController] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [showSignIn, setShowSignIn] = useState(false);
+  const [showLogIn, setShowLogIn] = useState(false);
   const abortControllerRef = useRef(null);
+
   {
     /* ***************HANDLE SEND FUNCTION***************** */
   }
@@ -127,7 +130,6 @@ function App() {
         sendBtnContent.src = `/icons/right-up_icon.png`;
         sendBtnContent.className = "w-5 h-5";
         sendBtn.title = "Send";
-        // alert("This request has been aborted.");
         setAbortController(true);
         setMessages((prev) => [
           ...prev,
@@ -137,7 +139,6 @@ function App() {
             timestamp: new Date().toISOString(),
           },
         ]);
-        // alert("This request has been aborted.");
       }
     }
 
@@ -191,6 +192,10 @@ function App() {
         setIsLoading={setIsLoading}
         abortController={abortController}
         setAbortController={setAbortController}
+        showSignIn={showSignIn}
+        setShowSignIn={setShowSignIn}
+        showLogIn={showLogIn}
+        setShowLogIn={setShowLogIn}
       />
     </>
   );

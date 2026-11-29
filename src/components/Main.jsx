@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import TextTransition from "./TextTransition";
 import Chatbox from "./Chatbox";
 import InputBox from "./InputBox";
+import SignIn from "./SignIn";
 
 function Main(prop) {
   function fillQuick(text) {
@@ -49,7 +50,7 @@ function Main(prop) {
             <img
               src="/icons/sign-in_icon.png"
               title="sign-in"
-              onClick={() => alert("coming soon.")}
+              onClick={() => prop.setShowSignIn(true)}
               className="w-7 h-7 p-[6px] cursor-pointer rounded-full hover:bg-white/5"
             />
 
@@ -61,6 +62,14 @@ function Main(prop) {
             />
           </div>
         </div>
+
+        <SignIn
+          setShowSignIn={prop.setShowSignIn}
+          showSignIn={prop.showSignIn}
+          setShowLogIn={prop.setShowLogIn}
+          showLogIn={prop.showLogIn}
+          messages={prop.messages}
+        />
 
         <AnimatePresence mode="wait">
           {!prop.isSubmitted ? (
@@ -79,7 +88,11 @@ function Main(prop) {
                     <h1 className="text-3xl md:text-4xl font-bold text-white text-center leading-snug mb-3 md:mb-1.5 max-w-[500px] opacity-0">
                       Which line is giving you a Headache?
                     </h1>
-                    <TextTransition words={actionWords} />
+                    <TextTransition
+                      words={actionWords}
+                      showSignIn={prop.showSignIn}
+                      setshowSignIn={prop.setShowSignIn}
+                    />
                   </div>
 
                   <p className="text-[13px] text-slate-500 text-center mb-8 mt-5 md:mt-5 mx-auto leading-relaxed max-w-[360px]">

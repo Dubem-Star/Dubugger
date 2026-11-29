@@ -5,6 +5,8 @@ export default function TextTransition({
   typingSpeed = 50,
   deletingSpeed = 50,
   pauseTime = 2000,
+  showSignIn,
+  setshowSignIn,
 }) {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [currentTokenIndex, setCurrentTokenIndex] = useState(0);
@@ -19,7 +21,7 @@ export default function TextTransition({
   useEffect(() => {
     const currentTokens = tokenizedWords[currentWordIndex];
     let timer;
-
+    if (showSignIn) return;
     if (!isDeleting) {
       // Typing forward
       timer = setTimeout(() => {
@@ -55,6 +57,7 @@ export default function TextTransition({
     typingSpeed,
     deletingSpeed,
     pauseTime,
+    showSignIn,
   ]);
 
   // 2. Reconstruct the visible HTML string from the sliced token array

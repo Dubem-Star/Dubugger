@@ -195,6 +195,18 @@ body,
   opacity: 1;
 }
 
+.auth-input:-webkit-autofill {
+  background-color: color-mix(
+    in oklab,
+    var(--color-white) 3%,
+    transparent
+  ) !important; /* your dark color */
+  -webkit-text-fill-color: white !important;
+  -webkit-box-shadow: 0 0 0px 1000px
+    color-mix(in oklab, var(--color-white) 3%, transparent) inset !important;
+  transition: background-color 9999s ease-out;
+}
+
 @media (max-width: 768px) {
   .assistant-response th,
   .assistant-response td {
