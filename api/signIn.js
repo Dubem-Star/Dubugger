@@ -24,6 +24,8 @@ const signIn = async (req, res) => {
         .json({ status: false, message: "Invalid email or password" });
     }
 
+    console.log(userData);
+
     const isMatch = await bcrypt.compare(userData.password, user.password);
     if (!isMatch && mode === "Log in") {
       return res
