@@ -23,7 +23,7 @@ function SignIn(prop) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
 
-    await fetch("https://dubugger.vercel.app/api/signIn", {
+    const response = await fetch("https://dubugger.vercel.app/api/signIn", {
       method: "post",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -32,6 +32,14 @@ function SignIn(prop) {
         mode: submitBtnContent.current.textContent,
       }),
     });
+
+    const result = await response.json();
+    if (result.status) {
+      alert(result.message);
+      prop.setShowSignIn(false);
+    } else {
+      alert(result.message);
+    }
   }
 
   const inputClass =

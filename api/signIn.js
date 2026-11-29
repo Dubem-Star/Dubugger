@@ -63,3 +63,5 @@ const signIn = async (req, res) => {
       .json({ status: false, message: "Internal server error" });
   }
 };
+
+export default signIn;
