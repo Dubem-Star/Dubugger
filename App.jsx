@@ -19,6 +19,9 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [showSignIn, setShowSignIn] = useState(false);
   const [showLogIn, setShowLogIn] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(
+    localStorage.getItem("isLoggedIn") === "true" ? true : false,
+  );
   const abortControllerRef = useRef(null);
 
   {
@@ -196,6 +199,8 @@ function App() {
         setShowSignIn={setShowSignIn}
         showLogIn={showLogIn}
         setShowLogIn={setShowLogIn}
+        isLoggedIn={isLoggedIn}
+        setIsLoggedIn={setIsLoggedIn}
       />
     </>
   );

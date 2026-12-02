@@ -4,8 +4,12 @@ import TextTransition from "./TextTransition";
 import Chatbox from "./Chatbox";
 import InputBox from "./InputBox";
 import SignIn from "./SignIn";
+import AuthFeedback from "./plugins/AuthFeedback";
 
 function Main(prop) {
+  const [firstLetter, setFirstLetter] = useState("D");
+  const [name, setName] = useState(null);
+  const [show, setShow] = useState(false);
   function fillQuick(text) {
     document.getElementById("msgInput").value = text;
     document.getElementById("msgInput").focus();
@@ -21,7 +25,7 @@ function Main(prop) {
     <>
       <div
         id="outerContainer"
-        className="h-[100dvh] bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.018)_0px,rgba(255,255,255,0.018)_1px,transparent_1px,transparent_8px),linear-gradient(135deg,#0d0f1a_0%,#111827_50%,#0d0f1a_100%)]  overflow-hidden flex flex-col font-sans "
+        className="relative h-[100dvh] bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.018)_0px,rgba(255,255,255,0.018)_1px,transparent_1px,transparent_8px),linear-gradient(135deg,#0d0f1a_0%,#111827_50%,#0d0f1a_100%)]  overflow-hidden flex flex-col font-sans "
       >
         {/* ************NAVBAR SECTION******************** */}
         <div
@@ -46,13 +50,25 @@ function Main(prop) {
               Dubugger
             </span>
           </div>
-          <div className="flex gap-2">
-            <img
-              src="/icons/sign-in_icon.png"
-              title="sign-in"
-              onClick={() => prop.setShowSignIn(true)}
-              className="w-7 h-7 p-[6px] cursor-pointer rounded-full hover:bg-white/5"
-            />
+          <div
+            className={`flex  items-center ${prop.isLoggedIn ? "gap-3" : "gap-2"}`}
+          >
+            {prop.isLoggedIn ? (
+              <>
+                <p className=" text-sky-200 bg-sky-400/15 border border-emerald-300/30 font-semibold w-5 h-5 cursor-pointer rounded-full flex items-center justify-center hover:bg-emerald-400/25 flex items-center text-[11px]">
+                  {firstLetter}
+                </p>
+              </>
+            ) : (
+              <>
+                <img
+                  src="/icons/sign-in_icon.png"
+                  title="sign-in"
+                  onClick={() => prop.setShowSignIn(true)}
+                  className="w-7 h-7 p-[6px] cursor-pointer rounded-full hover:bg-white/5"
+                />
+              </>
+            )}
 
             <img
               src="/icons/sidebar_icon.png"
@@ -69,7 +85,16 @@ function Main(prop) {
           setShowLogIn={prop.setShowLogIn}
           showLogIn={prop.showLogIn}
           messages={prop.messages}
+          isLoggedIn={prop.isLoggedIn}
+          setIsLoggedIn={prop.setIsLoggedIn}
+          firstLetter={firstLetter}
+          setFirstLetter={setFirstLetter}
+          setName={setName}
+          show={show}
+          setShow={setShow}
         />
+
+        <AuthFeedback show={show} setShow={setShow} name={name} />
 
         <AnimatePresence mode="wait">
           {!prop.isSubmitted ? (

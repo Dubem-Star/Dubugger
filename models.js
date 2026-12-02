@@ -13,7 +13,7 @@ const chatHistorySchema = new mongoose.Schema(
 const userSchema = new mongoose.Schema(
   {
     name: { type: String },
-    email: { type: String },
+    email: { type: String, unique: true },
     password: { type: String },
     chatId: { type: String, default: uuidv4() },
     messages: [{ role: { type: String }, content: { type: String } }],

@@ -5,6 +5,7 @@ function SignIn(prop) {
   const [mode, setMode] = useState("signup"); // "signup" | "login"
   const [showPassword, setShowPassword] = useState(false);
   const submitBtnContent = useRef(null);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   // close on Escape Key
   useEffect(() => {
@@ -22,7 +23,7 @@ function SignIn(prop) {
   async function handleSubmit(e) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
-
+    prop.setName(data.name);
     const response = await fetch("https://dubugger.vercel.app/api/signIn", {
       method: "post",
       headers: { "Content-Type": "application/json" },
@@ -35,15 +36,23 @@ function SignIn(prop) {
 
     const result = await response.json();
     if (result.status) {
-      alert(result.message);
+      // alert(result.message);
+      prop.setIsLoggedIn(true);
+      prop.setShow(true);
       prop.setShowSignIn(false);
+      prop.setFirstLetter(
+        data.name ? data.name[0].toUpperCase() : data.email[0].toUpperCase(),
+      );
+      localStorage.setItem("isLoggedIn", "true");
+      setIsSubmitted(false);
     } else {
       alert(result.message);
+      setIsSubmitted(false);
     }
   }
 
   const inputClass =
-    "w-full rounded-lg bg-white/[0.03] border border-white/10 px-3.5 py-2.5 text-sm text-slate-200 outline-none placeholder:text-slate-600 focus:border-sky-400/40 transition-colors auth-input";
+    "w-full rounded-lg bg-white/[0.03] border border-white/10 px-3.5 py-2.5 text-base text-slate-200 outline-none placeholder:text-slate-600 focus:border-sky-400/40 transition-colors auth-input";
 
   return (
     <AnimatePresence>
@@ -88,7 +97,13 @@ function SignIn(prop) {
             </p>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <form
+              onSubmit={(e) => {
+                setIsSubmitted(true);
+                handleSubmit(e);
+              }}
+              className="flex flex-col gap-5"
+            >
               {mode === "signup" && (
                 <input
                   name="name"
@@ -128,9 +143,18 @@ function SignIn(prop) {
               <button
                 type="submit"
                 ref={submitBtnContent}
-                className="mt-2 w-full rounded-lg py-2.5 text-sm font-semibold text-slate-900 bg-[linear-gradient(90deg,#61eb96,#59d88a,#0ee9b6)] hover:opacity-90 transition-opacity cursor-pointer"
+                className="relative mt-2 w-full rounded-lg py-2.5 text-sm font-semibold text-slate-900 bg-[linear-gradient(90deg,#61eb96,#59d88a,#0ee9b6)] hover:opacity-90 transition-opacity cursor-pointer"
               >
-                {mode === "signup" ? "Sign up" : "Log in"}
+                <span
+                  className={`${isSubmitted ? "opacity-100" : "opacity-0"} absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  inline-block h-4 w-4 animate-spin rounded-full border-2 border-solid border-current border-e-transparent align-[-0.125em]`}
+                  role="status"
+                ></span>
+                <span
+                  className={`${isSubmitted ? "opacity-0" : "opacity-100"}`}
+                >
+                  {" "}
+                  {mode === "signup" ? "Sign up" : "Log in"}
+                </span>{" "}
               </button>
             </form>
 

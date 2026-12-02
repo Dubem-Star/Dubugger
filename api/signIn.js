@@ -49,7 +49,10 @@ const signIn = async (req, res) => {
     if (user) {
       return res
         .status(409)
-        .json({ status: false, message: "email already exists in Database" });
+        .json({
+          status: false,
+          message: "An account with this email already exists.",
+        });
     }
     const hashedPassword = await bcrypt.hash(userData.password, 10);
 
@@ -65,6 +68,15 @@ const signIn = async (req, res) => {
       .json({ status: true, message: "User signed in successfully" });
   } catch (e) {
     console.error(e);
+    if (e.code === 11000) {
+      return res
+        .status(409)
+        .json({
+          status: false,
+          message: "An account with this email already exists.",
+        });
+    }
+
     return res
       .status(500)
       .json({ status: false, message: "Internal server error" });
